@@ -224,6 +224,7 @@ static void test_ss_lattes_r4(int p, int ell) {
     for (int tw = 0; tw < 2; tw++) {
         ECP *pts = NULL;
         int N = ec_enum(A_tw[tw], 0, p, &pts);
+        if (N <= 0) exit(1);
         /* Count ell-torsion */
         int tors = 0;
         for (int i = 0; i < N; i++) if (ec_mul(ell, pts[i], A_tw[tw], p).inf) tors++;
@@ -287,6 +288,7 @@ static void test_ss_lattes_r3(int p, int ell) {
     int D = ell * ell;
     ECP *pts = NULL;
     int N = ec_enum(0, 1, p, &pts);
+    if (N <= 0) exit(1);
     /* T0 = (0, 1) has order 3 on y^2 = x^3 + 1 (fixed by Gamma = C_3: (x,y)->(wx,y)!) */
     ECP T0 = {0, 0, 1};
     int tors = 0;
@@ -382,6 +384,7 @@ static void run_test3_adversarial_nonmonotone_barrier(void) {
         for (int i = 0; i < M; i++) S_plus += f[ord[i]];
         /* Proof construction E: if 2D <= p-1-M, bottom 2D of f in A^c; else A^c U bottom (2D-(p-1-M)) of f in A */
         int n_Ac = (p - 1) - M;
+        if (n_Ac <= 0 || M <= 0 || D <= 0) exit(1);
         int *E = (int *)malloc((size_t)(2 * D) * sizeof(int));
         int ecnt = 0;
         if (2 * D <= n_Ac) {

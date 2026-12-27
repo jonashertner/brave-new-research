@@ -158,6 +158,7 @@ static int test_lattes_curve(int p, int A, int B, int ell, int r, const char *la
     }
     if (tors_cnt != ell2) { free(pts); return 0; }
 
+    if (N <= 0) exit(1);
     double *kl = (double *)malloc((size_t)p * sizeof(double));
     compute_kl2(p, kl);
 
