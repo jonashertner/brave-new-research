@@ -498,7 +498,7 @@ int main(void) {
         }
 
         /* Also print #S(F_p) and check eps == chi_{-1}(p) */
-        char s3buf[16];
+        char s3buf[32];
         if (has_sw3) snprintf(s3buf, sizeof(s3buf), "%10lld", (long long)s3);
         else         snprintf(s3buf, sizeof(s3buf), "%10s", "(skipped)");
 
