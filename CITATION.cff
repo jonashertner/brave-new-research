@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these proofs, verification suites, or numerical certificates, please cite this repository."
 title: "Brave New Research: Verified Mathematical & Cryptographic Research Hub"
+version: "1.1.0"
 type: software
 authors:
   - family-names: Hertner
@@ -13,11 +14,17 @@ url: "https://brave.new"
 keywords:
   - algebraic-geometry
   - k3-surfaces
+  - shioda-inose-surfaces
   - calabi-yau-threefolds
   - kloosterman-sums
   - reed-solomon-codes
   - algebraic-geometry-codes
+  - garcia-stichtenoth-towers
+  - rank-metric-codes
+  - mr-lrc
   - post-quantum-cryptography
   - whir
   - qrom
+  - poseidon2
+  - sqisign
   - lean4

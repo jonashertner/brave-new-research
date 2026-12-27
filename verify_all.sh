@@ -17,7 +17,7 @@ fi
 export CC="$COMPILER"
 
 echo "================================================================================"
-echo "  Brave New Research - Full Self-Contained Verification Suite"
+echo "  Brave New Research - Full Self-Contained Verification Suite (11 Pillars)"
 echo "  Compiler : $($CC --version | head -n 1)"
 echo "  Python   : $(python3 --version)"
 echo "  Flags    : -O3 -Wall -Wextra -Werror  |  python3 -W error"
@@ -30,6 +30,13 @@ PILLARS=(
     "kloosterman-rigidity"
     "beyond-johnson-mca"
     "binary-cartier-and-barriers"
+    "qrom-and-hashes"
+    "smooth-subgroup-hasse"
+    "char2-ag-mca"
+    "k3-shioda-inose-and-isogenies"
+    "rank-metric-and-mrlrc"
+    "q128-lower-bounds"
+    "constant-alphabet-tower-mca"
 )
 
 for pillar in "${PILLARS[@]}"; do
@@ -49,5 +56,5 @@ TOTAL_ELAPSED=$(python3 -c "print(f'{${END_TS} - ${START_TS}:.2f}')")
 
 echo ""
 echo "================================================================================"
-echo "  ALL 4 RESEARCH PILLARS VERIFIED WITH ZERO ERRORS AND ZERO WARNINGS (${TOTAL_ELAPSED}s)"
+echo "  ALL 11 RESEARCH PILLARS VERIFIED WITH ZERO ERRORS AND ZERO WARNINGS (${TOTAL_ELAPSED}s)"
 echo "================================================================================"

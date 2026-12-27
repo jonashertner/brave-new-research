@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install sympy for symbolic K3 modularity verification
+        run: python -m pip install --quiet sympy
+
       - name: Check toolchain versions
         run: |
           gcc --version
