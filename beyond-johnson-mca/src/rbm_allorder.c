@@ -355,9 +355,16 @@ static void gen_simplex_rec(
 ) {
     if (idx == d) {
         if (*len == *cap_buf) {
-            *cap_buf = (*cap_buf == 0) ? 1024 : (*cap_buf * 2);
-            *buf = (int32_t *)realloc(*buf, (*cap_buf) * (size_t)d * sizeof(int32_t));
-            if (!*buf) exit(1);
+            size_t old_cap = *cap_buf;
+            size_t new_cap = (old_cap == 0) ? 1024 : (old_cap * 2);
+            int32_t *nb = (int32_t *)calloc(new_cap * (size_t)d, sizeof(int32_t));
+            if (!nb) exit(1);
+            if (*buf && old_cap > 0) {
+                memcpy(nb, *buf, old_cap * (size_t)d * sizeof(int32_t));
+                free(*buf);
+            }
+            *buf = nb;
+            *cap_buf = new_cap;
         }
         memcpy(*buf + (*len) * (size_t)d, cur, (size_t)d * sizeof(int32_t));
         (*len)++;
@@ -816,9 +823,16 @@ static void expand_multinom(
         for (int j = 0; j < d; j++) ck.c[j] = c_vec[j];
         if (collect_mode) {
             if (*col_len == *col_cap) {
-                *col_cap = (*col_cap == 0) ? 1024 : (*col_cap * 2);
-                *col_buf = (ColKey *)realloc(*col_buf, (*col_cap) * sizeof(ColKey));
-                if (!*col_buf) exit(1);
+                size_t old_cap = *col_cap;
+                size_t new_cap = (old_cap == 0) ? 1024 : (old_cap * 2);
+                ColKey *nb = (ColKey *)calloc(new_cap, sizeof(ColKey));
+                if (!nb) exit(1);
+                if (*col_buf && old_cap > 0) {
+                    memcpy(nb, *col_buf, old_cap * sizeof(ColKey));
+                    free(*col_buf);
+                }
+                *col_buf = nb;
+                *col_cap = new_cap;
             }
             (*col_buf)[(*col_len)++] = ck;
         } else {
