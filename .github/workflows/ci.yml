@@ -1,0 +1,29 @@
+name: Verify All Mathematical & Cryptographic Proofs
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check toolchain versions
+        run: |
+          gcc --version
+          python3 --version
+
+      - name: Run full verification suite (strict warnings-as-errors)
+        env:
+          CC: gcc
+        run: ./verify_all.sh

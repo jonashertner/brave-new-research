@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these proofs, verification suites, or numerical certificates, please cite this repository."
+title: "Brave New Research: Verified Mathematical & Cryptographic Research Hub"
+type: software
+authors:
+  - family-names: Hertner
+    given-names: Jonas
+    orcid: "https://orcid.org/0009-0009-4575-8521"
+    affiliation: "Brave New Cryptography"
+date-released: "2026-12-27"
+license: MIT
+url: "https://brave.new"
+keywords:
+  - algebraic-geometry
+  - k3-surfaces
+  - calabi-yau-threefolds
+  - kloosterman-sums
+  - reed-solomon-codes
+  - algebraic-geometry-codes
+  - post-quantum-cryptography
+  - whir
+  - qrom
+  - lean4

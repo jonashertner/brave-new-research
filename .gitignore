@@ -1,0 +1,31 @@
+# Build artifacts & compiled binaries
+build/
+**/build/
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.out
+*.exe
+*.dSYM/
+
+# Python caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Lean / Lake build directories
+.lake/
+*.olean
+*.ilean
+*.trace
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+*~
